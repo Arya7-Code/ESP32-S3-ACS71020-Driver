@@ -1,0 +1,12 @@
+# ESP-IDF build directory
+build/
+
+# Local configuration files
+sdkconfig
+sdkconfig.old
+
+# Editor/OS specific files
+.vscode/
+.clangd/
+.DS_Store
+Thumbs.db

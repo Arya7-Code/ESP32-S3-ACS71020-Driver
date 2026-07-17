@@ -1,0 +1,2 @@
+source D:/ESPProjects/I2C_Project/build/bootloader/gdbinit/symbols
+source D:/ESPProjects/I2C_Project/build/bootloader/gdbinit/connect

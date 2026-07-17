@@ -1,0 +1,10 @@
+Command: cmake -G Ninja -B D:\ESPProjects\I2C_Project\build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v6.0.2\venv\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=True D:\ESPProjects\I2C_Project
+CMake Error at C:/esp/v6.0.2/esp-idf/tools/cmake/project.cmake:535 (message):
+  MINIMAL_BUILD is enabled but component main was not found.  Please ensure
+  the main component exists (in 'D:/ESPProjects/I2C_Project/main') or disable
+  MINIMAL_BUILD, or explicitly set the COMPONENTS variable.
+Call Stack (most recent call first):
+  C:/esp/v6.0.2/esp-idf/tools/cmake/project.cmake:607 (__project_init)
+  CMakeLists.txt:8 (project)
+
+
