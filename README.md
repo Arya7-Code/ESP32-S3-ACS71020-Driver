@@ -1,53 +1,91 @@
-| Supported Targets | ESP32 | ESP32-C2 | ESP32-C3 | ESP32-C5 | ESP32-C6 | ESP32-C61 | ESP32-H2 | ESP32-H21 | ESP32-H4 | ESP32-P4 | ESP32-S2 | ESP32-S3 | Linux |
-| ----------------- | ----- | -------- | -------- | -------- | -------- | --------- | -------- | --------- | -------- | -------- | -------- | -------- | ----- |
 
-# Hello World Example
+# ESP32-S3 ACS71020 Power Monitor Driver
 
-Starts a FreeRTOS task to print "Hello World".
+A native, production-grade C driver for the **Allegro ACS71020 Energy Monitoring IC** built using the **ESP-IDF v6.0.2** framework. This driver eliminates Arduino dependencies, utilizing ESP-IDF's native `i2c_master` component driver layer.
 
-(See the README.md file in the upper level 'examples' directory for more information about examples.)
+---
 
-## How to use example
+## ⚡ Features
+* Reads **RMS Voltage (V)** and **RMS Current (A)**.
+* Measures **Active Power (W)**, **Apparent Power (VA)**, and **Reactive Power (VAR)**.
+* Tracks **Power Factor** using native compiler bitfield sign extensions.
+* Provides a startup boot-time register dump for easy hardware troubleshooting.
 
-Follow detailed instructions provided specifically for this example.
+---
 
-Select the instructions depending on Espressif chip installed on your development board:
+## 🔌 Hardware Setup
 
-- [ESP32 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/stable/get-started/index.html)
-- [ESP32-S2 Getting Started Guide](https://docs.espressif.com/projects/esp-idf/en/latest/esp32s2/get-started/index.html)
+* **Microcontroller:** ESP32-S3
+* **SDA Pin:** GPIO 8
+* **SCL Pin:** GPIO 9
+* **I2C Address:** 0x61
+* **Bus Speed:** 100 kHz (Standard)
 
+---
 
-## Example folder contents
+## 📁 Project Structure
 
-The project **hello_world** contains one source file in C language [hello_world_main.c](main/hello_world_main.c). The file is located in folder [main](main).
-
-ESP-IDF projects are built using CMake. The project build configuration is contained in `CMakeLists.txt` files that provide set of directives and instructions describing the project's source files and targets (executable, library, or both).
-
-Below is short explanation of remaining files in the project folder.
+```text
+├── main/
+│   ├── CMakeLists.txt      # Component build rules
+│   ├── main.c              # Main loop and measurement printing
+│   ├── acs71020.c          # I2C communications and math functions
+│   └── acs71020.h          # Bitfield structures and register maps
+├── CMakeLists.txt          # Root project build file
+└── .gitignore              # Ignores local build cache files
 
 ```
-├── CMakeLists.txt
-├── pytest_hello_world.py      Python script used for automated testing
-├── main
-│   ├── CMakeLists.txt
-│   └── hello_world_main.c
-└── README.md                  This is the file you are currently reading
+
+---
+
+## 🚀 How to Build & Flash
+
+Open your terminal in the project directory and run the following commands:
+
+### 1. Clear out any old configuration cache
+
+```bash
+idf.py fullclean
+
 ```
 
-For more information on structure and contents of ESP-IDF projects, please refer to Section [Build System](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/api-guides/build-system.html) of the ESP-IDF Programming Guide.
+### 2. Build, Flash, and Monitor the output
 
-## Troubleshooting
+```bash
+idf.py -p COM13 flash monitor
 
-* Program upload failure
+```
 
-    * Hardware connection is not correct: run `idf.py -p PORT monitor`, and reboot your board to see if there are any output logs.
-    * The baud rate for downloading is too high: lower your baud rate in the `menuconfig` menu, and try again.
+*(Replace `COM13` with your actual ESP32-S3 serial port if it changes).*
 
-## Technical support and feedback
+---
 
-Please use the following feedback channels:
+## 📌 Configuration & Calibration
 
-* For technical queries, go to the [esp32.com](https://esp32.com/) forum
-* For a feature request or bug report, create a [GitHub issue](https://github.com/espressif/esp-idf/issues)
+To adjust the scaling matching your custom PCB resistor dividers, modify these parameters directly inside `main/acs71020.h`:
 
-We will get back to you as soon as possible.
+```c
+#define ACS_VOLTAGE_RANGE     611.386f
+#define ACS_CURRENT_RANGE     90.0f
+
+```
+
+```
+
+---
+
+### How to push it to your GitHub right now:
+
+Once you have saved the file, paste these exact commands into your PowerShell terminal to update your repository:
+
+```powershell
+# 1. Stage the README file
+git add README.md
+
+# 2. Commit the change
+git commit -m "Docs: Add simplified project README"
+
+# 3. Push it instantly to GitHub
+git push origin main
+
+```
